@@ -7,7 +7,7 @@
 <title>LG U+ UAM 구축 프로젝트 — Portfolio</title>
 <meta name="description" content="LG U+ UAM 비행 관제 대시보드 구축 프로젝트">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/style.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=2">
 <!-- 첫 페인트 전에 reveal 숨김 상태 확정 -->
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -17,6 +17,12 @@
 <div class="viewport" id="viewport">
   <main class="page" id="page">
 
+    <!-- HERO: 모니터 사진 + 대시보드 화면 (CSS 배경 이미지 없이 img 레이어, heroIn) -->
+    <div class="hero" aria-hidden="true">
+      <img class="hero-monitor" src="assets/hero-monitor.png" srcset="assets/hero-monitor.png 1x, assets/hero-monitor@2x.png 2x" alt="" width="1920" height="1140">
+      <img class="hero-dashboard" src="assets/hero-dashboard.png" srcset="assets/hero-dashboard.png 1x, assets/hero-dashboard@2x.png 2x" alt="" width="921" height="519">
+    </div>
+
     <h1 class="logo reveal"><img src="assets/logo.png" srcset="assets/logo.png 1x, assets/logo@2x.png 2x" alt="LG U+" width="119" height="33"></h1>
 
     <p class="lead reveal" style="--d:.1s"><span class="ln">LG U+ UAM 관제 시스템에 비행 승인부터 운항 종료까지 전 과정을 한 화면에 담았습니다. 복잡한 운항 정보를 상태별로 정리하고,</span><span class="ln">컬러 분류와 실시간 지도로 관제사가 기체 현황과 비행 계획을 빠르고 정확하게 확인할 수 있도록 설계했습니다.</span></p>
@@ -24,12 +30,8 @@
     <div class="intro">
       <h2 class="intro-title reveal" style="--d:.2s"><span class="ln">LG U+</span><span class="ln">UAM&nbsp; 구축</span><span class="ln">프로젝트</span></h2>
       <p class="intro-desc reveal" style="--d:.3s"><span class="ln">도심항공교통(UAM)의 비행 승인부터</span><span class="ln">운항 종료까지의 흐름을 상태 보드로 구성해</span><span class="ln">실시간 운항 현황을 한눈에 보여줍니다.</span></p>
-      <p class="role reveal" style="--d:.4s"><span class="ln">Design Directing</span><span class="ln">Design</span></p>
-    </div>
-
-    <div class="point">
-      <h3 class="point-title reveal" style="--d:.5s">상태별 카드 보드와 실시간 지도</h3>
-      <p class="point-desc reveal" style="--d:.6s"><span class="ln">Rejected부터 Terminated까지 단계별로</span><span class="ln">운항 카드를 나누고 컬러로 상태를 구분해,</span><span class="ln">지도와 비행 계획을 함께 보며</span><span class="ln">빠르게 판단할 수 있도록 했습니다.</span></p>
+      <p class="intro-desc reveal" style="--d:.4s"><span class="ln">Rejected부터 Terminated까지 단계별로</span><span class="ln">운항 카드를 나누고 컬러로 상태를 구분해,</span><span class="ln">지도와 비행 계획을 함께 보며 빠르게 판단할</span><span class="ln">수 있도록 했습니다.</span></p>
+      <p class="role reveal" style="--d:.5s"><span class="ln">Design Directing</span><span class="ln">Design</span></p>
     </div>
 
     <!-- 대시보드 화면 -->
@@ -43,6 +45,6 @@
   </main>
 </div>
 
-<script src="js/main.js?v=1"></script>
+<script src="js/main.js?v=2"></script>
 </body>
 </html>

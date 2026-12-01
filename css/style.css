@@ -37,18 +37,21 @@ figure { margin: 0; }
 .page > * { position: absolute; }
 
 /* ---------- 섹션: Figma 절대 좌표 그대로 ---------- */
+/* HERO: 모니터 사진(1920×1140, Figma y=-40 → 프레임 안 영역) + 대시보드 화면 레이어 */
+.hero { left: 0; top: 0; width: 1920px; height: 1140px; transform-origin: 50% 45%; }
+.hero img { position: absolute; }
+.hero-monitor   { left: 0; top: 0; width: 1920px; height: 1140px; }
+.hero-dashboard { left: 477px; top: 215px; width: 921px; height: 519px; }
+
 .logo  { left: 63px; top: 75px; width: 119px; height: 33px; }
 
-.lead  { left: 442px; top: 70px; width: 877px; font-size: 18px; font-weight: 500; line-height: 1.5; letter-spacing: -0.72px; }
+.lead  { left: 442px; top: 70px; font-size: 18px; font-weight: 500; line-height: 1.5; }
 
 .intro { left: 60px; top: 244px; width: 338px; display: flex; flex-direction: column; gap: 28px; }
 .intro-title { font-size: 36px; font-weight: 700; line-height: 1.3; text-transform: uppercase; white-space: pre; }
 .intro-desc,
 .role        { font-size: 18px; font-weight: 500; line-height: 1.5; letter-spacing: -0.72px; }
 
-.point { left: 63px; top: 699px; width: 338px; display: flex; flex-direction: column; gap: 6px; }
-.point-title { font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: -0.4px; }
-.point-desc  { font-size: 18px; font-weight: 500; line-height: 1.5; letter-spacing: -0.72px; }
 
 .shot img { width: 100%; height: auto; }
 .shot-01 { left: 310px; top: 1106px; width: 1300px; }
@@ -57,6 +60,9 @@ figure { margin: 0; }
 /* =========================================================
    MOTION — 우아한형제들 퍼블리싱과 동일
    ========================================================= */
+@keyframes heroIn { from { transform: scale(1.06); opacity: 0; } to { transform: none; opacity: 1; } }
+.hero { animation: heroIn 1.6s var(--ease) both; }
+
 .js .reveal {
   opacity: 0;
   translate: 0 60px;
@@ -67,5 +73,6 @@ figure { margin: 0; }
 .js .reveal.is-done { translate: none; transition: none; }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero { animation: none; }
   .js .reveal { opacity: 1; translate: none; transition: none; }
 }
