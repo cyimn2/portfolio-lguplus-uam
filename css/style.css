@@ -2,7 +2,7 @@
    LG U+ UAM 구축 프로젝트 — Portfolio detail
    Design base: 1920 fixed stage (Figma: port_최영일 / node 2179:19734)
    - 1920 모니터 1:1, 넓은 화면은 가운데 정렬(확대 없음), 1920 미만은 비율 축소 (js/main.js 가 --s 계산)
-   - 모션: 우아한형제들 퍼블리싱과 동일한 hero scale-in + scroll reveal
+   - 모션: 우아한형제들 퍼블리싱과 동일한 scroll reveal
    ========================================================= */
 
 :root {
@@ -36,19 +36,7 @@ figure { margin: 0; }
 }
 .page > * { position: absolute; }
 
-/* 1920보다 넓은 화면: 풀블리드 배경의 가장자리 1px 스트립을 좌우로 연장 (필요할 때만) */
-.page::before,
-.page::after {
-  content: ""; position: absolute; top: 0; width: 3000px; height: 1221px;
-  background-repeat: repeat-x; background-size: 1px 1221px;
-}
-.page::before { left: -3000px; background-image: url("../assets/hero-edge-l.png"); }
-.page::after  { left: 1920px;  background-image: url("../assets/hero-edge-r.png"); }
-
 /* ---------- 섹션: Figma 절대 좌표 그대로 ---------- */
-.hero-bg { left: 0; top: 0; width: 1920px; height: 1221px; overflow: hidden; }
-.hero-bg img { width: 1920px; height: 1221px; }
-
 .logo  { left: 63px; top: 75px; width: 119px; height: 33px; }
 
 .lead  { left: 442px; top: 70px; width: 877px; font-size: 18px; font-weight: 500; line-height: 1.5; letter-spacing: -0.72px; }
@@ -69,9 +57,6 @@ figure { margin: 0; }
 /* =========================================================
    MOTION — 우아한형제들 퍼블리싱과 동일
    ========================================================= */
-@keyframes heroIn { from { transform: scale(1.06); opacity: 0; } to { transform: none; opacity: 1; } }
-.hero-bg img { transform-origin: 50% 45%; animation: heroIn 1.6s var(--ease) both; }
-
 .js .reveal {
   opacity: 0;
   translate: 0 60px;
@@ -82,6 +67,5 @@ figure { margin: 0; }
 .js .reveal.is-done { translate: none; transition: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-bg img { animation: none; }
   .js .reveal { opacity: 1; translate: none; transition: none; }
 }
